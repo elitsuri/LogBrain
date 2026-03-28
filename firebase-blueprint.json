@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "LogEntry": {
+      "title": "LogEntry",
+      "description": "A single log message with metadata.",
+      "type": "object",
+      "properties": {
+        "message": { "type": "string", "description": "The raw log message." },
+        "level": { "type": "string", "enum": ["info", "warn", "error", "debug"], "description": "Log severity level." },
+        "timestamp": { "type": "string", "format": "date-time", "description": "When the log was recorded." },
+        "userId": { "type": "string", "description": "UID of the user who uploaded the log." },
+        "clusterId": { "type": "string", "description": "ID of the cluster this log belongs to." },
+        "metadata": { "type": "object", "description": "Additional parsed metadata." }
+      },
+      "required": ["message", "level", "timestamp", "userId"]
+    },
+    "LogCluster": {
+      "title": "LogCluster",
+      "description": "A group of similar logs with AI-generated insights.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "AI-generated title for the cluster." },
+        "description": { "type": "string", "description": "AI-generated description of the pattern." },
+        "rootCause": { "type": "string", "description": "AI-suggested root cause." },
+        "severity": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "count": { "type": "number", "description": "Number of logs in this cluster." },
+        "userId": { "type": "string", "description": "UID of the user." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "userId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/logs/{logId}": {
+      "schema": "LogEntry",
+      "description": "Collection of individual log entries."
+    },
+    "/clusters/{clusterId}": {
+      "schema": "LogCluster",
+      "description": "Collection of log clusters and insights."
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "LogBrain",
+  "description": "Turn logs into insights with AI-powered clustering, pattern detection, and root cause analysis.",
+  "requestFramePermissions": []
+}
